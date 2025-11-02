@@ -1,0 +1,145 @@
+% =========================
+% Universal Configuration File for Exercise Sheets
+% =========================
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesFile{exercise-config.tex}[Universal setup for exercise sheets]
+
+% ---------- Language and Encoding ----------
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{microtype} % Better typographic results
+\DisableLigatures{encoding = *, family = * }
+
+% ---------- Page Layout ----------
+\usepackage[a4paper,
+            top=2cm,
+            bottom=2cm,
+            left=3cm,
+            right=3cm,
+            marginparwidth=1.75cm]{geometry}
+\usepackage{parskip} % No indentation + spacing between paragraphs
+
+% ---------- Math Packages ----------
+\usepackage{amsmath, amssymb, amsthm, mathtools, mathrsfs}
+
+% ---------- Algorithms ----------
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+% ---------- Listings (Code) ----------
+\usepackage{listings}
+\usepackage{xcolor}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+\definecolor{petrol}{RGB}{10,120,130}
+\definecolor{niceOrange}{RGB}{253,102,38}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    breakatwhitespace=false,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2
+}
+\lstset{style=mystyle}
+
+% ---------- Section Colors ----------
+\usepackage{sectsty}
+\sectionfont{\color{petrol}}      % sets colour of sections
+\subsectionfont{\color{petrol}}   % sets colour of subsections
+
+% ---------- Exercise Command ----------
+\newcommand{\exercise}[1]{%
+    \subsection*{Exercise #1}%
+}
+
+
+% ---------- Hyperref ----------
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+% ---------- Graphics ----------
+\usepackage{graphicx}
+
+% ---------- Lists ----------
+\usepackage{enumitem}
+
+% ---------- Theorem and Proof Environments ----------
+\newtheorem{theorem}{Theorem}[section]
+
+\makeatletter
+\renewenvironment{proof}[1][Solution]{%
+  \par\pushQED{\qed}\normalfont
+  \topsep6\p@\@plus6\p@\relax
+  \trivlist
+  \item[\hskip\labelsep\itshape #1\@addpunct{.}]%
+}{\popQED\endtrivlist\@endpefalse}
+\makeatother
+
+% ---------- Math Operators ----------
+\DeclareMathOperator{\err}{err}
+\DeclareMathOperator{\graph}{graph}
+
+\usepackage{mathtools}
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+% ---------- German-style Fancy Quotation ----------
+\let\oldquote'
+\newif\ifquoteopen
+\catcode`\'=\active
+\makeatletter
+\def\pr@m@s{%
+  \ifx'\@let@token
+    \expandafter\pr@@@s
+  \else
+    \ifx^\@let@token
+      \expandafter\expandafter\expandafter\pr@@@t
+    \else
+      \egroup
+    \fi
+  \fi}
+\protected\def'{%
+  \ifmmode
+    \expandafter\active@math@prime
+  \else
+    \expandafter\active@text@prime
+  \fi}
+\def\active@text@prime{%
+   \@ifnextchar'{%
+     \ifquoteopen
+       \global\quoteopenfalse\grqq\expandafter\@gobble
+     \else
+       \global\quoteopentrue\glqq\expandafter\@gobble
+     \fi
+   }{\oldquote}%
+}
+\makeatother
+
+% ---------- Metadata Setup ----------
+% Each content file should define:
+% \newcommand{\coursename}{Model Theory}
+% \newcommand{\sheetnumber}{02}
+% \newcommand{\authors}{Max Modelman}
+
+\newcommand{\makeheaders}{%
+    \title{\coursename \\ \vspace{0.2cm} - Sheet \sheetnumber\ -}%
+    \author{\authors}%
+    \date{\today}%
+}
+
+% ---------- End of Config ----------

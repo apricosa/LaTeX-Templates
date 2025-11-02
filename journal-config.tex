@@ -1,0 +1,100 @@
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% --- Layout: wide right margin for notes ---
+\usepackage[a4paper,
+  bindingoffset=0.2in,
+  left=1.5cm,
+  right=5.5cm,
+  top=2cm,
+  bottom=2cm,
+  marginparwidth=4.5cm,
+  marginparsep=0.8cm
+]{geometry}
+
+% --- Common packages ---
+\usepackage{enumitem}
+\usepackage{dsfont}
+\usepackage{verbatim}
+\usepackage[german]{babel}
+\usepackage{xcolor}
+\definecolor{Petrol}{RGB}{10,120,130}
+\usepackage{mdframed}
+\renewenvironment{quote}
+  {\begin{mdframed}[
+      leftline=true,
+      topline=false,
+      bottomline=false,
+      rightline=false,
+      linecolor=Petrol,
+      linewidth=2.5pt,
+      innerleftmargin=10pt,
+      innerrightmargin=0pt,
+      innertopmargin=2pt,
+      innerbottommargin=2pt,
+      skipabove=\baselineskip,
+      skipbelow=\baselineskip
+    ]}
+  {\end{mdframed}}
+
+\renewenvironment{quotation}
+  {\begin{mdframed}[
+      leftline=true,
+      topline=false,
+      bottomline=false,
+      rightline=false,
+      linecolor=Petrol,
+      linewidth=2.5pt,
+      innerleftmargin=10pt,
+      innerrightmargin=0pt,
+      innertopmargin=2pt,
+      innerbottommargin=2pt,
+      skipabove=\baselineskip,
+      skipbelow=\baselineskip
+    ]}
+  {\end{mdframed}}
+
+\usepackage{ragged2e}          
+\setlength{\marginparpush}{8pt}
+\newcommand*\marginfont{\footnotesize}
+\usepackage{xparse}
+\NewDocumentCommand{\freesidenote}{O{2pt}m}{%
+  \leavevmode
+  \marginpar{%
+    \vspace*{#1}%
+    \RaggedRight                
+    \emergencystretch=1em       
+    \marginfont #2%
+  }%
+}
+
+% --- Nice byline directly under \maketitle ---
+\usepackage{titling}
+\newcommand{\byline}[2]{%
+  \vspace{-0.75em}%
+  \noindent\textsc{Lecturer:} #1\hfill \textsc{Notes by:} #2\par
+  \vspace{0.5em}\hrule height 0.4pt \vspace{0.9em}%
+}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\sffamily\color{Petrol}\bfseries} 
+  {\color{Petrol}\thesection}{1em}{}
+
+% --- Auto-numbered Sitzungen with date ---
+\newcounter{lecture}
+\NewDocumentCommand{\lecture}{ O{\today} }{%
+  \refstepcounter{lecture}%
+  \phantomsection%
+  \section*{\sffamily\textcolor{Petrol}{\thelecture.\ Sitzung\ (#1)}}%
+}
+
+\renewcommand{\thesection}{\thelecture.\arabic{section}}
+
+% Reset sections at each new lecture
+\makeatletter
+\@addtoreset{section}{lecture}
+\makeatother
+
+% --- Load hyperref LAST so all links work ---
+\usepackage{hyperref}
